@@ -56,7 +56,7 @@ This document describes the background and the methodology for the design of CCM
 
 CCMM DataCite Mapping and Transformation Methodology is as follows
 
-1. Initial alignment is based on high-level (vocabulary-level) comparison of the metadata elements defined in CCMM 1.1.0 (https://model.ccmm.cz/research-data/en/dsv.ttl) and in DataCite in-house vocabulary representation in OWL (https://model.ccmm.cz/vocabulary/datacite/model.owl.ttl)
+1. Initial alignment is based on high-level (vocabulary-level) comparison of the metadata elements defined in CCMM 1.1.0 (https://model.ccmm.cz/research-data/en/dsv.ttl) and in DataCite in-house vocabulary representation in OWL (https://github.com/techlib/CCMM-V/blob/main/model.owl.ttl)
 
 2. XML crosswalks
 
