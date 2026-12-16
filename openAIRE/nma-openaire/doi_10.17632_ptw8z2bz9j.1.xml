@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="DOI">10.17632/ptw8z2bz9j.1</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/doi/10.17632/ptw8z2bz9j.1</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Řehoř, Jan</creatorName>
+          <givenName>Jan</givenName>
+          <familyName>Řehoř</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Adam, Lukáš</creatorName>
+          <givenName>Lukáš</givenName>
+          <familyName>Adam</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Gombár, Miroslav</creatorName>
+          <givenName>Miroslav</givenName>
+          <familyName>Gombár</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Sklenička, Jozef</creatorName>
+          <givenName>Jozef</givenName>
+          <familyName>Sklenička</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Hnátik, Jan</creatorName>
+          <givenName>Jan</givenName>
+          <familyName>Hnátik</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Fulemová, Jaroslava</creatorName>
+          <givenName>Jaroslava</givenName>
+          <familyName>Fulemová</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Kutlwašer, Jan</creatorName>
+          <givenName>Jan</givenName>
+          <familyName>Kutlwašer</familyName>
+        </creator>
+      </creators>
+      <titles>
+        <title>Raw cutting-force signals, material characterisation, and analysis code for material-dependent specific cutting force in dry turning</title>
+      </titles>
+      <publisher>Mendeley Data</publisher>
+      <publicationYear>2027</publicationYear>
+      <subjects>
+        <subject>Mechanical Engineering</subject>
+      </subjects>
+      <contributors>
+        <contributor contributorType="Other">
+          <contributorName nameType="Organizational">University of West Bohemia in Pilsen</contributorName>
+          <nameIdentifier nameIdentifierScheme="ROR">040t43x18</nameIdentifier>
+        </contributor>
+      </contributors>
+      <dates>
+        <date dateType="Issued">2027</date>
+        <date dateType="Available">2027-10-17</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/datacite/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="DOI" relationType="References">https://doi.org/10.17632/ptw8z2bz9j.1</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</rights>
+      </rightsList>
+    </resource>
+  </payload>
+</oai_datacite>

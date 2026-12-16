@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="Handle">11234/1-4746</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/handle/11234/1-4746</alternateIdentifier>
+        <alternateIdentifier alternateIdentifierType="Handle">11234/1-4746</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Urešová, Zdeňka</creatorName>
+          <givenName>Zdeňka</givenName>
+          <familyName>Urešová</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Bourgonje, Peter</creatorName>
+          <givenName>Peter</givenName>
+          <familyName>Bourgonje</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Fučíková, Eva</creatorName>
+          <givenName>Eva</givenName>
+          <familyName>Fučíková</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Hajič, Jan</creatorName>
+          <givenName>Jan</givenName>
+          <familyName>Hajič</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Hajičová, Eva</creatorName>
+          <givenName>Eva</givenName>
+          <familyName>Hajičová</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Rehm, Georg</creatorName>
+          <givenName>Georg</givenName>
+          <familyName>Rehm</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Rysová, Kateřina</creatorName>
+          <givenName>Kateřina</givenName>
+          <familyName>Rysová</familyName>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Zaczynska, Karolina</creatorName>
+          <givenName>Karolina</givenName>
+          <familyName>Zaczynska</familyName>
+        </creator>
+      </creators>
+      <titles>
+        <title>SynSemClass 4.0</title>
+      </titles>
+      <publisher>Charles University, Faculty of Mathematics and Physics, Institute of Formal and Applied Linguistics (UFAL)</publisher>
+      <publicationYear>2022</publicationYear>
+      <subjects>
+        <subject subjectScheme="FORD">Linguistics</subject>
+        <subject>verbal valency</subject>
+        <subject>predicate argument structure</subject>
+        <subject>semantic roles</subject>
+        <subject>bilingual corpus annotation</subject>
+        <subject>translational equivalence</subject>
+        <subject>comparative syntax</subject>
+        <subject>comparative semantics</subject>
+        <subject>lexicon</subject>
+        <subject>text</subject>
+      </subjects>
+      <dates>
+        <date dateType="Issued">2022-06-07</date>
+        <date dateType="Issued">2022-06-07</date>
+        <date dateType="Created">2022-06-07</date>
+        <date dateType="Available">2022-06-07T13:14:47Z</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <language>ces</language>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="References">https://ufal.mff.cuni.cz/synsemclass</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="References">https://lindat.cz/services/SynSemClass40</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/lindat/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="Handle" relationType="References">https://hdl.handle.net/11234/1-4746</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons - Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Other" xml:lang="eng">The SynSemClass synonym verb lexicon version 4.0 investigates, with respect to contextually-based verb synonymy, semantic 'equivalence' of Czech, English, and German verb senses and their valency behavior in parallel Czech-English and German-English language resources. SynSemClass 4.0 is a multilingual event-type ontology based on classes of synonymous verb senses, complemented with semantic roles and links to existing semantic lexicons. The version 4.0 is not only enriched by an additional number of classes but in the context of content hierarchy, some classes have been merged. Compared to the older versions of the lexicon, the novelty is the definitions of classes and the definitions of roles.
+Czech lexicon entries are linked to PDT-Vallex (http://hdl.handle.net/11858/00-097C-0000-0023-4338-F), Vallex (http://hdl.handle.net/11234/1-3524), and CzEngVallex (http://hdl.handle.net/11234/1-1512).  The English lexicon entries are linked to EngVallex (http://hdl.handle.net/11858/00-097C-0000-0023-4337-2), CzEngVallex (http://hdl.handle.net/11234/1-1512), FrameNet (https://framenet.icsi.berkeley.edu/fndrupal/), VerbNet (https://uvi.colorado.edu/ and http://verbs.colorado.edu/verbnet/index.html), PropBank (http://propbank.github.io/), Ontonotes (http://clear.colorado.edu/compsem/index.php?page=lexicalresources&amp;sub=ontonotes), and English Wordnet (https://wordnet.princeton.edu/). The German lexicon entries are linked to Woxikon (https://synonyme.woxikon.de), E-VALBU (https://grammis.ids-mannheim.de/verbvalenz), and GUP (http://alanakbik.github.io/multilingual.html; https://github.com/UniversalDependencies/UD_German-GSD).</description>
+        <description descriptionType="Other" xml:lang="eng">Size: 1200 classes</description>
+        <description descriptionType="Other" xml:lang="eng">Size: 8169 units</description>
+      </descriptions>
+      <fundingReferences>
+        <fundingReference>
+          <funderName>European Union</funderName>
+          <awardNumber>952026</awardNumber>
+          <awardTitle>HumanE-AI-Net - HumanE AI Network</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Grantová agentura České republiky</funderName>
+          <awardNumber>GX20-16819X</awardNumber>
+          <awardTitle>LUSyD – Language Understanding: from Syntax to Discourse</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Grantová agentura České republiky</funderName>
+          <awardNumber>GA17-07313S</awardNumber>
+          <awardTitle>Contextually-based synonymy and valency of verbs in a bilingual setting</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Ministerstvo školství, mládeže a tělovýchovy České republiky</funderName>
+          <awardNumber>LM2018101</awardNumber>
+          <awardTitle>LINDAT/CLARIAH-CZ: Digitální výzkumná infrastruktura pro jazykové technologie, umění a humanitní vědy</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Ministerstvo školství, mládeže a tělovýchovy České republiky</funderName>
+          <awardNumber>LM2015071</awardNumber>
+          <awardTitle>LINDAT/CLARIN: Institut pro analýzu, zpracování a distribuci lingvistických dat</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Ministerstvo školství, mládeže a tělovýchovy České republiky</funderName>
+          <awardNumber>CZ.02.1.01/0.0/0.0/16_013/0001781</awardNumber>
+          <awardTitle>LINDAT/CLARIN - Výzkumná infrastruktura pro jazykové technologie - rozšíření repozitáře a výpočetní kapacity</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Ministerstvo školství, mládeže a tělovýchovy České republiky</funderName>
+          <awardNumber>CZ.02.1.01/0.0/0.0/18_046/0015782</awardNumber>
+          <awardTitle>LINDAT/CLARIAH-CZ-EXTENSION Rozšíření repozitáře, služeb a výpočetního klastru výzkumné infrastruktury</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Ministerstvo školství, mládeže a tělovýchovy České republiky</funderName>
+          <awardNumber>LM2010013</awardNumber>
+          <awardTitle>LINDAT/CLARIN: Institut pro analýzu, zpracování a distribuci lingvistických dat</awardTitle>
+        </fundingReference>
+      </fundingReferences>
+    </resource>
+  </payload>
+</oai_datacite>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="DOI">10.5281/zenodo.19037495</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/doi/10.5281/zenodo.19037495</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Vojtech, Mlynsky</creatorName>
+          <givenName>Mlynsky</givenName>
+          <familyName>Vojtech</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0003-2769-1553</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/00angvn73" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Biophysics</affiliation>
+        </creator>
+      </creators>
+      <titles>
+        <title>Hands-on session supplementary material</title>
+      </titles>
+      <publisher>Zenodo</publisher>
+      <publicationYear>2026</publicationYear>
+      <dates>
+        <date dateType="Issued">2026</date>
+        <date dateType="Issued">2026-03-15</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/datacite/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="DOI" relationType="References">https://doi.org/10.5281/zenodo.19037495</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Abstract">Supporting material for Building a Data Infrastructure for Force-Field Development: ADAMS4SIMS Workshop of EXA4MIND project (16–17 Mar 2026, Byznys hub a coworking Opero, Prague, Czech Republic).</description>
+      </descriptions>
+    </resource>
+  </payload>
+</oai_datacite>

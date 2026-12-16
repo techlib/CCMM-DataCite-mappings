@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="DOI">10.5281/zenodo.14765511</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/doi/10.5281/zenodo.14765511</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Hedesan, Delia Georgiana</creatorName>
+          <givenName>Delia Georgiana</givenName>
+          <familyName>Hedesan</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0002-8648-8451</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/052gg0110" affiliationIdentifierScheme="ROR">University of Oxford</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Huber, Alexander</creatorName>
+          <givenName>Alexander</givenName>
+          <familyName>Huber</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0009-0009-4812-2035</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/024d6js02" affiliationIdentifierScheme="ROR">Charles University</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Ředinová, Jana</creatorName>
+          <givenName>Jana</givenName>
+          <familyName>Ředinová</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0009-0004-4870-4231</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/024d6js02" affiliationIdentifierScheme="ROR">Charles University</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Kříž, Ondřej</creatorName>
+          <givenName>Ondřej</givenName>
+          <familyName>Kříž</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0009-0002-5062-8923</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/024d6js02" affiliationIdentifierScheme="ROR">Charles University</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Kubíčková, Jindra</creatorName>
+          <givenName>Jindra</givenName>
+          <familyName>Kubíčková</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/024d6js02" affiliationIdentifierScheme="ROR">Charles University</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Kaše, Vojtěch</creatorName>
+          <givenName>Vojtěch</givenName>
+          <familyName>Kaše</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0002-6601-1605</nameIdentifier>
+          <affiliation>University of West Bohemia</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+        </creator>
+        <creator>
+          <creatorName nameType="Personal">Pavlas, Petr</creatorName>
+          <givenName>Petr</givenName>
+          <familyName>Pavlas</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0001-9848-4995</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/01hyg6578" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Philosophy</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/040t43x18" affiliationIdentifierScheme="ROR">University of West Bohemia in Pilsen</affiliation>
+        </creator>
+      </creators>
+      <titles>
+        <title>EMLAP</title>
+      </titles>
+      <publisher>Zenodo</publisher>
+      <publicationYear>2025</publicationYear>
+      <dates>
+        <date dateType="Issued">2025</date>
+        <date dateType="Issued">2025-05-09</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/datacite/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="DOI" relationType="References">https://doi.org/10.5281/zenodo.14765511</relatedIdentifier>
+      </relatedIdentifiers>
+      <version>v0.5</version>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution Share Alike 4.0 International</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Abstract">EMLAP is a dataset documenting the corpus of Early Modern Latin Alchemical Prints and containing (1) the highly curated digital transcriptions of a representative sample of this corpus; (2) the catalogue of metadata describing individual works; (3) the sentence data with automatically generated morphological annotations; (4) the lemmatised sentences extracted from the morphologically annotated sentence data, and; (5) the scripts used for additional automatic cleaning, preprocessing, and preliminary explorations of the transcriptions.
+
+The ontology of metadata is made within the TOME project (http://tome.flu.cas.cz) with the use of GeoNames, CERL, and VIAF authorities, and with the use of alchemical-historical bibliographical catalogues.
+
+The transcriptions were produced with the use of the TRANSKRIBUS tool for automatic character recognition (http://transkribus.org) and then manually curated in two steps: (1) by domain-qualified research collaborators, (2) by a domain expert in the history of alchemy.
+
+We have developed the dataset for the purpose of automatic metaphor detection and other additional text analysis (by hybrid and distant reading through computational analyses); in the future the transcribed corpus will be used as a basis for a database with a dedicated graphical user interface.
+
+The dataset is continuously maintained on GitHub: https://github.com/CCS-ZCU/EMLAP_ETL
+
+You can immediately start to explore the metadata &amp; textual content of the dataset on the cloud using this Google Colaboratory notebook:
+
+https://colab.research.google.com/github/CCS-ZCU/EMLAP_ETL/blob/master/scripts/colab-explorations.ipynb</description>
+      </descriptions>
+      <fundingReferences>
+        <fundingReference>
+          <funderName>Ministry of Education Youth and Sports</funderName>
+          <awardNumber>ERC CZ LL 2320</awardNumber>
+          <awardTitle>TOME</awardTitle>
+        </fundingReference>
+      </fundingReferences>
+    </resource>
+  </payload>
+</oai_datacite>
