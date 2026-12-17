@@ -51,6 +51,19 @@
 
     </rule>
 
+    <!-- [MA] Rights element checks: non-empty value or @rightsURI, allowed @rightsIdentifierScheme, and non-empty @schemeURI when present. -->
+    <rule context="/dc:resource/dc:rightsList/dc:rights">
+      <assert test="normalize-space() != '' or normalize-space(@rightsURI) != ''">
+        [MA] rights element must have a non-empty value or @rightsURI.
+      </assert>
+      <assert test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')">
+        [MA] rights/@rightsIdentifierScheme must be SPDX or COAR when present.
+      </assert>
+      <assert test="not(@schemeURI) or normalize-space(@schemeURI) != ''">
+        [MA] rights/@schemeURI must not be empty when present.
+      </assert>
+    </rule>
+
 <!--    [MA] Date content check; DataCite XSD checks @dateType's controlled value.
     <rule context="/dc:resource/dc:dates/dc:date">
       <assert test="normalize-space() != ''">
@@ -61,13 +74,6 @@
     <rule context="/dc:resource/dc:creators/dc:creator/dc:affiliation">
       <assert test="not(@affiliationIdentifier) or normalize-space(@affiliationIdentifierScheme) != ''">
         [MA] creator/affiliation with @affiliationIdentifier must specify @affiliationIdentifierScheme.
-      </assert>
-    </rule>
-
-    <!-- [MA] Rights elements; OpenAIRE-specific @rightsURI and rightsIdentifierScheme checks are handled separately. -->
-    <rule context="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights">
-      <assert test="not(empty(.)) and (normalize-space() != '' or normalize-space(@rightsURI) != '')">
-        [MA] rights element must have a non-empty value or @rightsURI.
       </assert>
     </rule>
 
@@ -104,10 +110,10 @@
       <assert test="normalize-space(@contributorType) != '' and dc:contributorName[normalize-space() != '']">
         [MA] contributor must specify @contributorType and a non-empty contributorName.
       </assert>
-      <assert test="not(dc:nameIdentifier) or dc:nameIdentifier[normalize-space() != '' and normalize-space(@nameIdentifierScheme) != '']">
-        [MA] contributor/nameIdentifier must be non-empty and specify @nameIdentifierScheme.
+      <assert test="not(dc:nameIdentifier[normalize-space() = '' or normalize-space(@nameIdentifierScheme) = ''])">
+        [M] Every contributor/nameIdentifier must be non-empty and specify @nameIdentifierScheme.
       </assert>
-      <assert test="not(dc:affiliation/@affiliationIdentifier) or dc:affiliation[normalize-space(@affiliationIdentifierScheme) != '']">
+      <assert test="not(dc:affiliation[normalize-space(@affiliationIdentifier) != '' and normalize-space(@affiliationIdentifierScheme) = ''])">
         [MA] contributor/affiliation with @affiliationIdentifier must specify @affiliationIdentifierScheme.
       </assert>
     </rule>
@@ -145,6 +151,25 @@
         [MA/Funding] fundingReference must contain a non-empty awardNumber (M, 0-1 in the OpenAIRE profile).
       </assert>
     </rule>
+
+    <!-- License condition: URI and startDate are MA attributes; validate their
+    syntax when present without making them unconditional requirements. -->
+    <rule context="//oaire:licenseCondition">
+      <assert test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')">
+        [MA] licenseCondition/@uri must be a URL when present.
+      </assert>
+      <assert test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')">
+        [MA] licenseCondition/@startDate must use YYYY-MM-DD when present.
+      </assert>
+    </rule>
+
+    <!-- Publication date format: W3CDTF single date or range (YYYY[-MM[-DD]][/YYYY[-MM[-DD]]]);
+    timezone/Zulu additions remain excluded. -->
+    <rule context="/dc:resource/dc:dates/dc:date">
+      <assert test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
+        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
+      </assert>
+    </rule>
   </pattern>
 
   <!-- 2. RECOMMENDED (R) RULES -->
@@ -179,7 +204,7 @@
 
       <!-- [R] Language -->
       <report test="not(dc:language[normalize-space() != ''])">
-        [R] Recommended: include language.
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
       </report>
 
       <!-- [R] AlternateIdentifier -->
@@ -204,16 +229,18 @@
         [MA] Recommended/Applicable: include a non-empty description with descriptionType='Abstract' when available.
       </report>
 
-      <!-- [R/Embargo] If the COAR access-right URI denotes embargoed access, recommend an Available date. -->
+      <!--
+      [R/Embargo] If the COAR access-right URI denotes embargoed access, recommend an Available date.
       <report test="
         (dc:rightsList/dc:rights | dc:rights)[normalize-space(@rightsURI) = 'http://purl.org/coar/access_right/c_f1cf']
         and empty(dc:dates/dc:date[@dateType = 'Available'][normalize-space() != ''])
       ">
       [R/Embargo] Record indicates embargoed access, consider including a non-empty date with dateType='Available'.
       </report>
+      -->
 
       <!-- [R/COAR] Recommend using exactly one OpenAIRE Access Rights value with @rightsURI from the four COAR concepts. -->
-      <report test="count((dc:rightsList/dc:rights | dc:rights)[
+      <report test="count(dc:rightsList/dc:rights[
           normalize-space(@rightsURI) = (
             'http://purl.org/coar/access_right/c_abf2',
             'http://purl.org/coar/access_right/c_f1cf',
@@ -223,94 +250,29 @@
         ]) != 1">
         [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
       </report>
-
   </rule>
 
-      <!-- [R] LicenseCondition checks when present (reported as recommendation, not a hard failure). -->
-      <rule context="//oaire:licenseCondition">
-        <report test="normalize-space() = ''">
-          [R] oaire:licenseCondition value is empty.
-        </report>
-        <report test="@uri and normalize-space(@uri) = ''">
-          [R] oaire:licenseCondition/@uri is empty when present.
-        </report>
-        <report test="@startDate and not(matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))">
-          [R] oaire:licenseCondition/@startDate should follow YYYY-MM-DD format when present.
-        </report>
-      </rule>
+  <!-- Language tags: syntactic BCP 47-like check (recommended). Full registry validation
+    requires an external IANA registry-aware validator. -->
+  <rule context="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]">
+    <report test="not(self::dc:language) and not(matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$'))">
+      [R] Consider using a syntactically plausible BCP 47 language tag in @xml:lang.
+    </report>
+    <report test="self::dc:language and not(matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$'))">
+      [R] Consider using an ISO 639 language code (optionally with a subtag) in language.
+    </report>
+  </rule>
+
+  <!-- [R] LicenseCondition checks when present (reported as recommendation, not a hard failure). -->
+  <rule context="//oaire:licenseCondition">
+    <report test="normalize-space() = ''">
+      [R] oaire:licenseCondition value is empty.
+    </report>
+    <report test="@uri and normalize-space(@uri) = ''">
+      [R] oaire:licenseCondition/@uri is empty when present.
+    </report>
+  </rule>
 
   </pattern>
-
-
-  <!-- 3. OPENAIRE-SPECIFIC AND EXTERNAL VOCABULARIES.
-       DataCite controlled values are expected to have been validated by DataCite XSD.
-       This layer checks profile-specific constraints and the external COAR vocabulary
-       values/URI patterns that can be checked locally without dereferencing remote terms. -->
-  <pattern id="openaire-controlled-vocabularies-and-cross-field">
-    <!-- OpenAIRE-specific controlled values and external vocabularies.
-         DataCite enumerations are intentionally not repeated here: the input is assumed
-         to have passed validation against the applicable DataCite XSD version. -->
-
-    <!-- OpenAIRE resourceTypeGeneral is a profile-specific list. -->
-    <rule context="/dc:resource/dc:resourceType">
-      <assert test="not(@resourceTypeGeneral) or lower-case(normalize-space(@resourceTypeGeneral)) = ('literature', 'dataset', 'software', 'other')">
-        [OpenAIRE] resourceTypeGeneral must be literature, dataset, software, or other when present.
-      </assert>
-    </rule>
-
-    <!--it is not clear that @resourceTypeGeneral should be really checked in the case of relatedIdentifier
-    <rule context="/dc:resource/dc:relatedIdentifiers/dc:relatedIdentifier">
-      <assert test="not(@resourceTypeGeneral) or lower-case(normalize-space(@resourceTypeGeneral)) = ('literature', 'dataset', 'software', 'other')">
-        [OpenAIRE] relatedIdentifier/@resourceTypeGeneral must be literature, dataset, software, or other when present.
-      </assert>
-    </rule>-->
-
-    <!-- OpenAIRE explicitly restricts rightsIdentifierScheme to these two values. -->
-    <rule context="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights">
-      <assert test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')">
-        [OpenAIRE] rights/@rightsIdentifierScheme must be SPDX or COAR when present.
-      </assert>
-      <assert test="not(@schemeURI) or normalize-space(@schemeURI) != ''">
-        [R] rights/@schemeURI must not be empty when present.
-      </assert>
-    </rule>
-
-    <!-- OpenAIRE Access Rights: COAR concept membership is checked against the profile's four required URIs above. -->
-
-    <!-- Language tags: syntactic BCP 47-like check. Full registry validation
-         requires an external IANA registry-aware validator. -->
-    <rule context="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]">
-      <assert test="self::dc:language or matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$')">
-        [R] xml:lang must have a syntactically plausible BCP 47 language tag.
-      </assert>
-      <assert test="not(self::dc:language) or matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$')">
-        [R] language should use an ISO 639 language code, optionally with a subtag.
-      </assert>
-    </rule>
-
-    <!-- Publication date format: W3CDTF single date or range (YYYY[-MM[-DD]][/YYYY[-MM[-DD]]]);
-     timezone/Zulu additions remain excluded. -->
-    <rule context="/dc:resource/dc:dates/dc:date">
-      <assert test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
-        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
-      </assert>
-    </rule>
-
-    <!-- License condition: URI and startDate are MA attributes; validate their
-         syntax when present without making them unconditional requirements. -->
-    <rule context="//oaire:licenseCondition">
-      <assert test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')">
-        [MA] licenseCondition/@uri must be a URL when present.
-      </assert>
-      <assert test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')">
-        [MA] licenseCondition/@startDate must use YYYY-MM-DD when present.
-      </assert>
-    </rule>
-
-    <!-- V pattern id="openaire-recommended-r", uvnitř <rule context="/dc:resource"> -->
-
-  </pattern>
-
-
 
 </schema>

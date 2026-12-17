@@ -180,22 +180,13 @@
             <xsl:apply-templates/>
          </svrl:active-pattern>
          <xsl:apply-templates select="/" mode="M5"/>
-         <svrl:active-pattern>
-            <xsl:attribute name="document">
-               <xsl:value-of select="document-uri(/)"/>
-            </xsl:attribute>
-            <xsl:attribute name="id">openaire-controlled-vocabularies-and-cross-field</xsl:attribute>
-            <xsl:attribute name="name">openaire-controlled-vocabularies-and-cross-field</xsl:attribute>
-            <xsl:apply-templates/>
-         </svrl:active-pattern>
-         <xsl:apply-templates select="/" mode="M6"/>
       </svrl:schematron-output>
    </xsl:template>
    <!--SCHEMATRON PATTERNS-->
    <svrl:text xmlns:svrl="http://purl.oclc.org/dsdl/svrl">OpenAIRE profile rules for DataCite XML (assumes prior DataCite XSD validation; checks OpenAIRE-specific and external vocabularies)</svrl:text>
    <!--PATTERN openaire-mandatory-m-ma-->
    <!--RULE -->
-   <xsl:template match="/dc:resource" priority="1010" mode="M4">
+   <xsl:template match="/dc:resource" priority="1012" mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl" context="/dc:resource"/>
       <!--ASSERT -->
       <xsl:choose>
@@ -290,8 +281,61 @@
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
    </xsl:template>
    <!--RULE -->
+   <xsl:template match="/dc:resource/dc:rightsList/dc:rights"
+                 priority="1011"
+                 mode="M4">
+      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                       context="/dc:resource/dc:rightsList/dc:rights"/>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="normalize-space() != '' or normalize-space(@rightsURI) != ''"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="normalize-space() != '' or normalize-space(@rightsURI) != ''">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [MA] rights element must have a non-empty value or @rightsURI.
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [MA] rights/@rightsIdentifierScheme must be SPDX or COAR when present.
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="not(@schemeURI) or normalize-space(@schemeURI) != ''"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="not(@schemeURI) or normalize-space(@schemeURI) != ''">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [MA] rights/@schemeURI must not be empty when present.
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
+   </xsl:template>
+   <!--RULE -->
    <xsl:template match="/dc:resource/dc:creators/dc:creator/dc:affiliation"
-                 priority="1009"
+                 priority="1010"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:creators/dc:creator/dc:affiliation"/>
@@ -313,30 +357,7 @@
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
    </xsl:template>
    <!--RULE -->
-   <xsl:template match="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights"
-                 priority="1008"
-                 mode="M4">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(empty(.)) and (normalize-space() != '' or normalize-space(@rightsURI) != '')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(empty(.)) and (normalize-space() != '' or normalize-space(@rightsURI) != '')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [MA] rights element must have a non-empty value or @rightsURI.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="/dc:resource/dc:publisher" priority="1007" mode="M4">
+   <xsl:template match="/dc:resource/dc:publisher" priority="1009" mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:publisher"/>
       <!--ASSERT -->
@@ -357,7 +378,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:subjects/dc:subject"
-                 priority="1006"
+                 priority="1008"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:subjects/dc:subject"/>
@@ -379,7 +400,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:descriptions/dc:description"
-                 priority="1005"
+                 priority="1007"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:descriptions/dc:description"/>
@@ -401,7 +422,7 @@
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
    </xsl:template>
    <!--RULE -->
-   <xsl:template match="/dc:resource/dc:language" priority="1004" mode="M4">
+   <xsl:template match="/dc:resource/dc:language" priority="1006" mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:language"/>
       <!--ASSERT -->
@@ -422,7 +443,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:contributors/dc:contributor"
-                 priority="1003"
+                 priority="1005"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:contributors/dc:contributor"/>
@@ -443,25 +464,25 @@
       </xsl:choose>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test="not(dc:nameIdentifier) or dc:nameIdentifier[normalize-space() != '' and normalize-space(@nameIdentifierScheme) != '']"/>
+         <xsl:when test="not(dc:nameIdentifier[normalize-space() = '' or normalize-space(@nameIdentifierScheme) = ''])"/>
          <xsl:otherwise>
             <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(dc:nameIdentifier) or dc:nameIdentifier[normalize-space() != '' and normalize-space(@nameIdentifierScheme) != '']">
+                                test="not(dc:nameIdentifier[normalize-space() = '' or normalize-space(@nameIdentifierScheme) = ''])">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
                <svrl:text>
-        [MA] contributor/nameIdentifier must be non-empty and specify @nameIdentifierScheme.
+        [M] Every contributor/nameIdentifier must be non-empty and specify @nameIdentifierScheme.
       </svrl:text>
             </svrl:failed-assert>
          </xsl:otherwise>
       </xsl:choose>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test="not(dc:affiliation/@affiliationIdentifier) or dc:affiliation[normalize-space(@affiliationIdentifierScheme) != '']"/>
+         <xsl:when test="not(dc:affiliation[normalize-space(@affiliationIdentifier) != '' and normalize-space(@affiliationIdentifierScheme) = ''])"/>
          <xsl:otherwise>
             <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(dc:affiliation/@affiliationIdentifier) or dc:affiliation[normalize-space(@affiliationIdentifierScheme) != '']">
+                                test="not(dc:affiliation[normalize-space(@affiliationIdentifier) != '' and normalize-space(@affiliationIdentifierScheme) = ''])">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
@@ -475,7 +496,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:alternateIdentifiers/dc:alternateIdentifier"
-                 priority="1002"
+                 priority="1004"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:alternateIdentifiers/dc:alternateIdentifier"/>
@@ -498,7 +519,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:relatedIdentifiers/dc:relatedIdentifier"
-                 priority="1001"
+                 priority="1003"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:relatedIdentifiers/dc:relatedIdentifier"/>
@@ -550,7 +571,7 @@
    </xsl:template>
    <!--RULE -->
    <xsl:template match="/dc:resource/dc:fundingReferences/dc:fundingReference"
-                 priority="1000"
+                 priority="1002"
                  mode="M4">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
                        context="/dc:resource/dc:fundingReferences/dc:fundingReference"/>
@@ -601,13 +622,70 @@
       </xsl:choose>
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
    </xsl:template>
+   <!--RULE -->
+   <xsl:template match="//oaire:licenseCondition" priority="1001" mode="M4">
+      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                       context="//oaire:licenseCondition"/>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [MA] licenseCondition/@uri must be a URL when present.
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [MA] licenseCondition/@startDate must use YYYY-MM-DD when present.
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
+   </xsl:template>
+   <!--RULE -->
+   <xsl:template match="/dc:resource/dc:dates/dc:date" priority="1000" mode="M4">
+      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                       context="/dc:resource/dc:dates/dc:date"/>
+      <!--ASSERT -->
+      <xsl:choose>
+         <xsl:when test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')"/>
+         <xsl:otherwise>
+            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
+               <xsl:attribute name="location">
+                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+               </xsl:attribute>
+               <svrl:text>
+        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
+      </svrl:text>
+            </svrl:failed-assert>
+         </xsl:otherwise>
+      </xsl:choose>
+      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
+   </xsl:template>
    <xsl:template match="text()" priority="-1" mode="M4"/>
    <xsl:template match="@*|node()" priority="-2" mode="M4">
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M4"/>
    </xsl:template>
    <!--PATTERN openaire-recommended-r-->
    <!--RULE -->
-   <xsl:template match="/dc:resource" priority="1001" mode="M5">
+   <xsl:template match="/dc:resource" priority="1002" mode="M5">
       <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl" context="/dc:resource"/>
       <!--REPORT -->
       <xsl:if test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']">
@@ -689,7 +767,7 @@
                <xsl:apply-templates select="." mode="schematron-select-full-path"/>
             </xsl:attribute>
             <svrl:text>
-        [R] Recommended: include language.
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
       </svrl:text>
          </svrl:successful-report>
       </xsl:if>
@@ -742,27 +820,47 @@
          </svrl:successful-report>
       </xsl:if>
       <!--REPORT -->
-      <xsl:if test="         (dc:rightsList/dc:rights | dc:rights)[normalize-space(@rightsURI) = 'http://purl.org/coar/access_right/c_f1cf']         and empty(dc:dates/dc:date[@dateType = 'Available'][normalize-space() != ''])       ">
+      <xsl:if test="count(dc:rightsList/dc:rights[           normalize-space(@rightsURI) = (             'http://purl.org/coar/access_right/c_abf2',             'http://purl.org/coar/access_right/c_f1cf',             'http://purl.org/coar/access_right/c_16ec',             'http://purl.org/coar/access_right/c_14cb'           )         ]) != 1">
          <svrl:successful-report xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                 test="(dc:rightsList/dc:rights | dc:rights)[normalize-space(@rightsURI) = 'http://purl.org/coar/access_right/c_f1cf'] and empty(dc:dates/dc:date[@dateType = 'Available'][normalize-space() != ''])">
-            <xsl:attribute name="location">
-               <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-            </xsl:attribute>
-            <svrl:text>
-      [R/Embargo] Record indicates embargoed access, consider including a non-empty date with dateType='Available'.
-      </svrl:text>
-         </svrl:successful-report>
-      </xsl:if>
-      <!--REPORT -->
-      <xsl:if test="count((dc:rightsList/dc:rights | dc:rights)[           normalize-space(@rightsURI) = (             'http://purl.org/coar/access_right/c_abf2',             'http://purl.org/coar/access_right/c_f1cf',             'http://purl.org/coar/access_right/c_16ec',             'http://purl.org/coar/access_right/c_14cb'           )         ]) != 1">
-         <svrl:successful-report xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                 test="count((dc:rightsList/dc:rights | dc:rights)[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1">
+                                 test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1">
             <xsl:attribute name="location">
                <xsl:apply-templates select="." mode="schematron-select-full-path"/>
             </xsl:attribute>
             <svrl:text>
         [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
       </svrl:text>
+         </svrl:successful-report>
+      </xsl:if>
+      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M5"/>
+   </xsl:template>
+   <!--RULE -->
+   <xsl:template match="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]"
+                 priority="1001"
+                 mode="M5">
+      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                       context="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]"/>
+      <!--REPORT -->
+      <xsl:if test="not(self::dc:language) and not(matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$'))">
+         <svrl:successful-report xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                 test="not(self::dc:language) and not(matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$'))">
+            <xsl:attribute name="location">
+               <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+            </xsl:attribute>
+            <svrl:text>
+      [R] Consider using a syntactically plausible BCP 47 language tag in @xml:lang.
+    </svrl:text>
+         </svrl:successful-report>
+      </xsl:if>
+      <!--REPORT -->
+      <xsl:if test="self::dc:language and not(matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$'))">
+         <svrl:successful-report xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
+                                 test="self::dc:language and not(matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$'))">
+            <xsl:attribute name="location">
+               <xsl:apply-templates select="." mode="schematron-select-full-path"/>
+            </xsl:attribute>
+            <svrl:text>
+      [R] Consider using an ISO 639 language code (optionally with a subtag) in language.
+    </svrl:text>
          </svrl:successful-report>
       </xsl:if>
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M5"/>
@@ -778,8 +876,8 @@
                <xsl:apply-templates select="." mode="schematron-select-full-path"/>
             </xsl:attribute>
             <svrl:text>
-          [R] oaire:licenseCondition value is empty.
-        </svrl:text>
+      [R] oaire:licenseCondition value is empty.
+    </svrl:text>
          </svrl:successful-report>
       </xsl:if>
       <!--REPORT -->
@@ -790,20 +888,8 @@
                <xsl:apply-templates select="." mode="schematron-select-full-path"/>
             </xsl:attribute>
             <svrl:text>
-          [R] oaire:licenseCondition/@uri is empty when present.
-        </svrl:text>
-         </svrl:successful-report>
-      </xsl:if>
-      <!--REPORT -->
-      <xsl:if test="@startDate and not(matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))">
-         <svrl:successful-report xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                 test="@startDate and not(matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))">
-            <xsl:attribute name="location">
-               <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-            </xsl:attribute>
-            <svrl:text>
-          [R] oaire:licenseCondition/@startDate should follow YYYY-MM-DD format when present.
-        </svrl:text>
+      [R] oaire:licenseCondition/@uri is empty when present.
+    </svrl:text>
          </svrl:successful-report>
       </xsl:if>
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M5"/>
@@ -811,164 +897,5 @@
    <xsl:template match="text()" priority="-1" mode="M5"/>
    <xsl:template match="@*|node()" priority="-2" mode="M5">
       <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M5"/>
-   </xsl:template>
-   <!--PATTERN openaire-controlled-vocabularies-and-cross-field-->
-   <!--RULE -->
-   <xsl:template match="/dc:resource/dc:resourceType" priority="1004" mode="M6">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="/dc:resource/dc:resourceType"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(@resourceTypeGeneral) or lower-case(normalize-space(@resourceTypeGeneral)) = ('literature', 'dataset', 'software', 'other')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(@resourceTypeGeneral) or lower-case(normalize-space(@resourceTypeGeneral)) = ('literature', 'dataset', 'software', 'other')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [OpenAIRE] resourceTypeGeneral must be literature, dataset, software, or other when present.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights"
-                 priority="1003"
-                 mode="M6">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="/dc:resource/dc:rightsList/dc:rights | /dc:resource/dc:rights"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(@rightsIdentifierScheme) or @rightsIdentifierScheme = ('SPDX', 'COAR')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [OpenAIRE] rights/@rightsIdentifierScheme must be SPDX or COAR when present.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(@schemeURI) or normalize-space(@schemeURI) != ''"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(@schemeURI) or normalize-space(@schemeURI) != ''">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [R] rights/@schemeURI must not be empty when present.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]"
-                 priority="1002"
-                 mode="M6">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="/dc:resource/dc:language | /dc:resource/dc:titles/dc:title[@xml:lang] | /dc:resource/dc:descriptions/dc:description[@xml:lang] | /dc:resource/dc:subjects/dc:subject[@xml:lang]"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="self::dc:language or matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="self::dc:language or matches(normalize-space(@xml:lang), '^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [R] xml:lang must have a syntactically plausible BCP 47 language tag.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(self::dc:language) or matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(self::dc:language) or matches(normalize-space(), '^[A-Za-z]{2,3}([_-][A-Za-z0-9]{2,8})*$')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [R] language should use an ISO 639 language code, optionally with a subtag.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="/dc:resource/dc:dates/dc:date" priority="1001" mode="M6">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="/dc:resource/dc:dates/dc:date"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
-   </xsl:template>
-   <!--RULE -->
-   <xsl:template match="//oaire:licenseCondition" priority="1000" mode="M6">
-      <svrl:fired-rule xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                       context="//oaire:licenseCondition"/>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(@uri) or matches(normalize-space(@uri), '^https?://\S+$')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [MA] licenseCondition/@uri must be a URL when present.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <!--ASSERT -->
-      <xsl:choose>
-         <xsl:when test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')"/>
-         <xsl:otherwise>
-            <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="not(@startDate) or matches(normalize-space(@startDate), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')">
-               <xsl:attribute name="location">
-                  <xsl:apply-templates select="." mode="schematron-select-full-path"/>
-               </xsl:attribute>
-               <svrl:text>
-        [MA] licenseCondition/@startDate must use YYYY-MM-DD when present.
-      </svrl:text>
-            </svrl:failed-assert>
-         </xsl:otherwise>
-      </xsl:choose>
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
-   </xsl:template>
-   <xsl:template match="text()" priority="-1" mode="M6"/>
-   <xsl:template match="@*|node()" priority="-2" mode="M6">
-      <xsl:apply-templates select="*|comment()|processing-instruction()" mode="M6"/>
    </xsl:template>
 </xsl:stylesheet>
