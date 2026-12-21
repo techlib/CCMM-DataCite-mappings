@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="Handle">20.500.12801/3901155-04</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/handle/20.500.12801/3901155-04</alternateIdentifier>
+        <alternateIdentifier alternateIdentifierType="Handle">20.500.12801/3901155-04</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Aktualita</creatorName>
+          <familyName>Aktualita</familyName>
+        </creator>
+      </creators>
+      <titles>
+        <title>Reusable Material Collections</title>
+      </titles>
+      <publisher>Národní filmový archiv</publisher>
+      <publicationYear>1943</publicationYear>
+      <subjects>
+        <subject subjectScheme="FORD">Humanities and the arts</subject>
+        <subject>Protektorát hospodářství</subject>
+        <subject>suroviny druhotné</subject>
+        <subject>sběr svoz</subject>
+        <subject>odpad třídění</subject>
+        <subject>kosti</subject>
+        <subject>děti školní</subject>
+        <subject>hadry</subject>
+        <subject>sběrna odpadu</subject>
+        <subject>příze výroba</subject>
+        <subject>výroba příze</subject>
+        <subject>sběr odpadu</subject>
+        <subject>přádelna</subject>
+        <subject>přadleny při práci</subject>
+        <subject>moučka kostní výroba</subject>
+        <subject>výroba moučky kostní</subject>
+        <subject>recyklace kovů</subject>
+        <subject>kovy recyklace</subject>
+        <subject>dělníci při práci</subject>
+        <subject>tavba kovů</subject>
+        <subject>pec vysoká</subject>
+        <subject>stavy tkalcovské automatické</subject>
+        <subject>ingoty</subject>
+        <subject>Úsporná opatření</subject>
+        <subject>1943/7A</subject>
+        <subject>video</subject>
+      </subjects>
+      <dates>
+        <date dateType="Issued">1943-01-01</date>
+        <date dateType="Issued">1943-01-01</date>
+        <date dateType="Created">1943-01-01</date>
+        <date dateType="Available">2024-08-22T10:17:37Z</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <language>ces</language>
+      <resourceType resourceTypeGeneral="Other"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/lindat/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="Handle" relationType="References">https://hdl.handle.net/20.500.12801/3901155-04</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons - Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Other" xml:lang="und">The segment from the 1943 Český zvukový týdeník Aktualita (Czech Aktualita Sound Newsreel) Issue No. 7 promotes collections of reusable materials. The narrator talks about the wastefulness of the past years. Children bring materials to their school. Waste is sorted at collection points so that it can be further processed. Old bones are ground into bone meal. Old rags are used to make yarn. Old metals are recycled to make iron. Footage of a metallurgical plant in operation.</description>
+      </descriptions>
+    </resource>
+  </payload>
+</oai_datacite>

@@ -1,0 +1,87 @@
+START: 4 XML file(s)
+Input directory : ./output_datacite/
+DataCite XSD    : ./datacite-4.7/metadata.xsd
+Schematron XSLT : ./openaire-datacite-svrl.xsl
+
+------------------------------------------------------------
+Validating: 1m3t2-78951-datacite.xml
+XSD: PASS
+OpenAIRE recommendations (3):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: ccmm_sample-datacite.xml
+XSD: PASS
+OpenAIRE recommendations (2):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: dataset-mini-datacite.xml
+XSD: PASS
+OpenAIRE recommendations (8):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:nameIdentifier[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator nameIdentifier (e.g., ORCID) when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:affiliation[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator affiliation when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:language[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:alternateIdentifiers/dc:alternateIdentifier[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include alternateIdentifier when available (e.g. landing page or secondary ID).
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:descriptions/dc:description[ normalize-space(@descriptionType) = 'Abstract' and normalize-space() != '' ])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [MA] Recommended/Applicable: include a non-empty description with descriptionType='Abstract' when available.
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: dmq82-ed856-datacite.xml
+XSD: PASS
+OpenAIRE recommendations (2):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+
+============================================================
+VALIDATION SUMMARY
+============================================================
+XML files processed              : 4
+Resource extraction errors       : 0
+XSD passed                       : 4
+XSD failed                       : 0
+Schematron passed                : 4
+Schematron failed                : 0
+Schematron execution/parse errors: 0
+Recommendations reported         : 15
+============================================================

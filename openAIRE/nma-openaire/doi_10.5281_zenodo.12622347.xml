@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="DOI">10.5281/zenodo.12622347</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/doi/10.5281/zenodo.12622347</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Poloprudský, Jakub</creatorName>
+          <givenName>Jakub</givenName>
+          <familyName>Poloprudský</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0001-5109-587X</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/02d02f052" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Physics of Materials</affiliation>
+        </creator>
+      </creators>
+      <titles>
+        <title>Micro-mechanism of material removal during repeated solid impact</title>
+      </titles>
+      <publisher>Zenodo</publisher>
+      <publicationYear>2024</publicationYear>
+      <contributors>
+        <contributor contributorType="ContactPerson">
+          <contributorName nameType="Personal">Poloprudský, Jakub</contributorName>
+          <givenName>Jakub</givenName>
+          <familyName>Poloprudský</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0001-5109-587X</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/02d02f052" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Physics of Materials</affiliation>
+        </contributor>
+        <contributor contributorType="DataCollector">
+          <contributorName nameType="Personal">Sobola, Dinara</contributorName>
+          <givenName>Dinara</givenName>
+          <familyName>Sobola</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0002-0008-5265</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/02d02f052" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Physics of Materials</affiliation>
+          <affiliation affiliationIdentifier="https://ror.org/01p7k1986" affiliationIdentifierScheme="ROR">Central European Institute of Technology</affiliation>
+        </contributor>
+        <contributor contributorType="DataCollector">
+          <contributorName nameType="Personal">Daniel, Josef</contributorName>
+          <givenName>Josef</givenName>
+          <familyName>Daniel</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0002-3045-2935</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/027taah18" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Scientific Instruments</affiliation>
+        </contributor>
+        <contributor contributorType="Supervisor">
+          <contributorName nameType="Personal">Kruml, Tomas</contributorName>
+          <givenName>Tomas</givenName>
+          <familyName>Kruml</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0002-8855-1709</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/02d02f052" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Physics of Materials</affiliation>
+        </contributor>
+        <contributor contributorType="DataCurator">
+          <contributorName nameType="Personal">Grossman, Jan</contributorName>
+          <givenName>Jan</givenName>
+          <familyName>Grossman</familyName>
+          <affiliation affiliationIdentifier="https://ror.org/027taah18" affiliationIdentifierScheme="ROR">Czech Academy of Sciences, Institute of Scientific Instruments</affiliation>
+        </contributor>
+      </contributors>
+      <dates>
+        <date dateType="Issued">2024</date>
+        <date dateType="Issued">2024-07-02</date>
+        <date dateType="Updated">2026-12-02</date>
+      </dates>
+      <language>eng</language>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/datacite/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="DOI" relationType="References">https://doi.org/10.5281/zenodo.12622347</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Abstract">Dataset: Data for "Micro-mechanism of material removal during repeated solid impact".
+
+Dataset contains results of observation of surfaces treated by concentrated repeated impacts by the solid indenter.
+
+The dataset contains 4 folders.
+
+"Schematics 2D-3D-profile imaging" contains schematics of confocal measurements.
+
+"SEM" contains SEM micrographs included in the article and several SEM micrographs of areas of interest not included in the article.
+
+"STEM-TEM" contains TEM and STEM micrographs from as-received material and a subsurface layer of impacted material.
+
+"Profile measurement" contains an analysis of indents measured by a confocal microscope.
+
+See 10.1016/j.surfin.2025.106159 for the associated article and a detailed description of the methods</description>
+      </descriptions>
+      <fundingReferences>
+        <fundingReference>
+          <funderName>European Union</funderName>
+          <funderIdentifier funderIdentifierType="ROR">019w4f821</funderIdentifier>
+          <awardNumber>CZ.02.01.01/00/22_008/0004634</awardNumber>
+          <awardTitle>Operational Programme Johanes Amos Comenius, call Excellent Research, co funded by the European Union, administered by the Ministry of Education, Sports and Youth</awardTitle>
+        </fundingReference>
+        <fundingReference>
+          <funderName>Czech Academy of Sciences, Institute of Scientific Instruments</funderName>
+          <funderIdentifier funderIdentifierType="ROR">027taah18</funderIdentifier>
+          <awardNumber>RVO:68081731</awardNumber>
+          <awardTitle>Institutional support</awardTitle>
+        </fundingReference>
+      </fundingReferences>
+    </resource>
+  </payload>
+</oai_datacite>

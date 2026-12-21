@@ -1,0 +1,201 @@
+START: 7 XML file(s)
+Input directory : ./nma-openaire
+DataCite XSD    : ./datacite-4.7/metadata.xsd
+Schematron XSLT : ./openaire-datacite-svrl.xsl
+
+------------------------------------------------------------
+Validating: doi_10.17632_ptw8z2bz9j.1.xml
+XSD: PASS
+OpenAIRE recommendations (8):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:nameIdentifier[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator nameIdentifier (e.g., ORCID) when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:subjects/dc:subject[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on subject elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:language[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:descriptions/dc:description[ normalize-space(@descriptionType) = 'Abstract' and normalize-space() != '' ])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [MA] Recommended/Applicable: include a non-empty description with descriptionType='Abstract' when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: doi_10.5281_zenodo.12622347.xml
+XSD: PASS
+OpenAIRE recommendations (5):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:descriptions/dc:description[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on description elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:subjects/dc:subject[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include at least one subject when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: doi_10.5281_zenodo.14765511.xml
+XSD: PASS
+OpenAIRE recommendations (6):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:descriptions/dc:description[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on description elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:subjects/dc:subject[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include at least one subject when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:language[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: doi_10.5281_zenodo.19037495.xml
+XSD: PASS
+OpenAIRE recommendations (7):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:descriptions/dc:description[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on description elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:subjects/dc:subject[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include at least one subject when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:language[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include language. Note [MA] in OpenAIRE.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: doi_10.5281_zenodo.23500093.xml
+XSD: PASS
+OpenAIRE recommendations (6):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:descriptions/dc:description[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on description elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:subjects/dc:subject[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on subject elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: handle_11234_1-4746.xml
+XSD: PASS
+OpenAIRE recommendations (7):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:nameIdentifier[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator nameIdentifier (e.g., ORCID) when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:affiliation[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator affiliation when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:subjects/dc:subject[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on subject elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:descriptions/dc:description[ normalize-space(@descriptionType) = 'Abstract' and normalize-space() != '' ])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [MA] Recommended/Applicable: include a non-empty description with descriptionType='Abstract' when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+------------------------------------------------------------
+Validating: handle_20.500.12801_3901155-04.xml
+XSD: PASS
+OpenAIRE recommendations (8):
+<svrl:successful-report test="dc:titles/dc:title[not(@xml:lang) or normalize-space(@xml:lang) = '']" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on title elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:nameIdentifier[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator nameIdentifier (e.g., ORCID) when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:creators/dc:creator/dc:affiliation[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include creator affiliation when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="dc:subjects/dc:subject[normalize-space() != '' and (not(@xml:lang) or normalize-space(@xml:lang) = '')]" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include xml:lang attribute on subject elements.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(//oaire:licenseCondition[normalize-space() != ''])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include oaire:licenseCondition when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:fundingReferences/dc:fundingReference)" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R] Recommended: include fundingReference information when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="not(dc:descriptions/dc:description[ normalize-space(@descriptionType) = 'Abstract' and normalize-space() != '' ])" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [MA] Recommended/Applicable: include a non-empty description with descriptionType='Abstract' when available.
+      </svrl:text></svrl:successful-report>
+<svrl:successful-report test="count(dc:rightsList/dc:rights[ normalize-space(@rightsURI) = ( 'http://purl.org/coar/access_right/c_abf2', 'http://purl.org/coar/access_right/c_f1cf', 'http://purl.org/coar/access_right/c_16ec', 'http://purl.org/coar/access_right/c_14cb' ) ]) != 1" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]"><svrl:text>
+        [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
+      </svrl:text></svrl:successful-report>
+
+Schematron: PASS
+
+============================================================
+VALIDATION SUMMARY
+============================================================
+XML files processed              : 7
+Resource extraction errors       : 0
+XSD passed                       : 7
+XSD failed                       : 0
+Schematron passed                : 7
+Schematron failed                : 0
+Schematron execution/parse errors: 0
+Recommendations reported         : 47
+============================================================

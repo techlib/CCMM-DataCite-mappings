@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<oai_datacite xmlns="http://schema.datacite.org/oai/oai-1.1/">
+  <schemaVersion>4.3</schemaVersion>
+  <datacentreSymbol>NMD</datacentreSymbol>
+  <payload>
+    <resource xmlns="http://datacite.org/schema/kernel-4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://datacite.org/schema/kernel-4 http://schema.datacite.org/meta/kernel-4.3/metadata.xsd">
+      <identifier identifierType="DOI">10.5281/zenodo.23500093</identifier>
+      <alternateIdentifiers>
+        <alternateIdentifier alternateIdentifierType="URL">https://nma.eosc.cz/datasets/records/doi/10.5281/zenodo.23500093</alternateIdentifier>
+      </alternateIdentifiers>
+      <creators>
+        <creator>
+          <creatorName nameType="Personal">Benes, Viktor</creatorName>
+          <givenName>Viktor</givenName>
+          <familyName>Benes</familyName>
+          <nameIdentifier nameIdentifierScheme="ORCID">0000-0001-9716-7613</nameIdentifier>
+          <affiliation affiliationIdentifier="https://ror.org/03kqpb082" affiliationIdentifierScheme="ROR">Czech Technical University in Prague</affiliation>
+        </creator>
+      </creators>
+      <titles>
+        <title>Urban Situation Model ontology (v1.1): OWL/SWRL model linking meteorology, road traffic, air quality and street morphology</title>
+      </titles>
+      <publisher>Zenodo</publisher>
+      <publicationYear>2026</publicationYear>
+      <subjects>
+        <subject>Ontology</subject>
+        <subject>SWRL</subject>
+        <subject>knowledge graph</subject>
+        <subject>smart city</subject>
+        <subject>Urban mobility</subject>
+        <subject>Air quality</subject>
+        <subject>Air quality monitoring</subject>
+        <subject>Traffic</subject>
+        <subject>Meteorology</subject>
+        <subject>street canyon</subject>
+        <subject>semantic interoperability</subject>
+      </subjects>
+      <dates>
+        <date dateType="Issued">2026</date>
+        <date dateType="Issued">2026-10-20</date>
+        <date dateType="Updated">2026-10-20</date>
+      </dates>
+      <language>eng</language>
+      <resourceType resourceTypeGeneral="Dataset"/>
+      <relatedIdentifiers>
+        <relatedIdentifier relatedIdentifierType="URL" relationType="IsPartOf">https://nma.eosc.cz/communities/zenodo-cvut/</relatedIdentifier>
+        <relatedIdentifier relatedIdentifierType="DOI" relationType="References">https://doi.org/10.5281/zenodo.23500093</relatedIdentifier>
+      </relatedIdentifiers>
+      <rightsList>
+        <rights rightsURI="info:eu-repo/semantics/openAccess"/>
+        <rights rightsURI="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</rights>
+      </rightsList>
+      <descriptions>
+        <description descriptionType="Abstract">An OWL 2 ontology with 27 SWRL rules that links four urban domains (meteorology, road traffic, air quality and street morphology) and infers explainable situation indicators for street segments, such as reduced-speed and poor-air-quality conditions, using a standard reasoner (Pellet). The release contains the ontology (RDF/XML, Turtle), four case-study scenarios from Prague (Legerova and Vršovická streets, 19 Oct 2020 and 26 Jul 2020) with per-value provenance from TSK Praha and ČHMÚ data, a script reproducing all rule activations, and a changelog. Version 1.1 is the reproducible open re-implementation of the model developed in the doctoral thesis "Model of transport, emissions, and weather relationships for selected territorial units" (CTU in Prague, 2025). It corrects rule serialisation and several scenario inputs; results therefore differ from the thesis tables, as documented in CHANGELOG.md.</description>
+      </descriptions>
+    </resource>
+  </payload>
+</oai_datacite>
