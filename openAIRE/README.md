@@ -1,10 +1,10 @@
-# OpenAIRE DataCite XML Schematron Validation
+# OpenAIRE Schematron Validation for DataCite XML
 
-This repository provides an OpenAIRE Schematron schema (`openaire-datacite.sch`), its compiled XSLT stylesheet (`openaire-datacite-svrl.xsl`), and a batch validation runner (`validate_openaire.sh`) for validating DataCite Kernel 4 XML metadata records against the **OpenAIRE Guidelines** application profile. The rules are based on the [OpenAIRE Guidelines for Data Archive Managers based on DataCite Metadata Kernel](https://github.com/openaire/guidelines-data-archives/).
+This repository provides an OpenAIRE Schematron schema ([openaire-datacite.sch](openaire-datacite.sch)), its compiled XSLT stylesheet ([openaire-datacite-svrl.xsl](openaire-datacite-svrl.xsl)), and a batch validation runner ([validate_openaire.sh](validate_openaire.sh)) for validating DataCite Kernel 4 XML metadata records against the **OpenAIRE Guidelines** application profile. The rules are based on the [OpenAIRE Guidelines for Data Archive Managers based on DataCite Metadata Kernel](https://github.com/openaire/guidelines-data-archives/).
 
 ## Validation Workflow
 
-The included validation script (`validate_openaire.sh`) executes a pipeline over a directory of XML files (supporting both standalone `<resource>` documents and records wrapped in `oai_datacite` / OAI-PMH envelopes) and outputs a detailed validation summary:
+The included validation script ([validate_openaire.sh](validate_openaire.sh)) executes a pipeline over a directory of XML files (supporting both standalone `<resource>` documents and records wrapped in `oai_datacite` / OAI-PMH envelopes) and outputs a detailed validation summary:
 
 0. **Resource Extraction:** Extracts the DataCite `<resource>` element into a temporary file so wrapped OAI-PMH records can be validated without modifying the source files.
 1. **DataCite XSD Validation:** Validates the extracted `<resource>` against the DataCite XSD schema (default: `./datacite-4.7/metadata.xsd`) using `xmllint`. Standard DataCite controlled vocabularies (such as `dateType`, `contributorType`, `relatedIdentifierType`, and `relationType`) are checked at this stage.
@@ -45,7 +45,7 @@ SAXON_CP="$HOME/saxon-he.jar:$HOME/xmlresolver.jar:." \
 
 The repository includes two sample XML datasets along with their full validation outputs so you can inspect how passing records, soft recommendations (`<svrl:successful-report>`), and hard failures (`<svrl:failed-assert>`) are reported:
 
-* **`output-datacite/`** (`4` XML files): Full validation report saved in **`output_datacite.txt`**:
+* [output-datacite](./output-datacite/) (`4` XML files): Full validation report saved in [output_datacite.txt](output_datacite.txt):
   
   ```bash
   ./validate_openaire.sh ./output_datacite > output-datacite.txt
@@ -57,7 +57,7 @@ The repository includes two sample XML datasets along with their full validation
   - Schematron passed: 4 
   - Schematron failed: 0
 
-* **`nma-openaire/`** (`7` XML files): Full validation report saved in **`nma-openaire.txt`** (demonstrates both passing records and Schematron date-format assertion failures alongside recommendations):
+* [nma-openaire](./nma-openaire/) (`7` XML files): Full validation report saved in [nma-openaire.txt](nma-openaire.txt) (demonstrates both passing records and Schematron date-format assertion failures alongside recommendations):
 
   ```bash
   ./validate_openaire.sh ./nma-openaire > nma-openaire.txt
