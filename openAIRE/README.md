@@ -45,7 +45,7 @@ SAXON_CP="$HOME/saxon-he.jar:$HOME/xmlresolver.jar:." \
 
 The repository includes two sample XML datasets along with their full validation outputs so you can inspect how passing records, soft recommendations (`<svrl:successful-report>`), and hard failures (`<svrl:failed-assert>`) are reported:
 
-* [output-datacite](./output-datacite/) (`4` XML files): Full validation report saved in [output_datacite.txt](output_datacite.txt):
+* [output-datacite](./output_datacite/) (`4` XML files): Full validation report saved in [output_datacite.txt](output-datacite.txt):
   
   ```bash
   ./validate_openaire.sh ./output_datacite > output-datacite.txt
