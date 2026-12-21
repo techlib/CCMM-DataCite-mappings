@@ -265,7 +265,7 @@ Using https://oai.datacite.org/oai the following real DataCite metadata records 
 
 ## OpenAIRE Profile & Validation
 
-While CCMM provides the structural mapping for DataCite, exporting records to OpenAIRE requires additional constraints—including mandatory/applicable rules, format checks, and COAR/recommendation reports. We provide a Schematron-based validation pipeline with batch execution available at [OpenAIRE Schematron Validation for DataCite XML](./openAIRE/README.md).
+While CCMM provides the structural mapping for DataCite, exporting records to OpenAIRE requires additional constraints including mandatory/applicable rules, format checks, and COAR/recommendation reports. We provide a Schematron-based validation pipeline with batch execution available at [OpenAIRE Schematron Validation for DataCite XML](./openAIRE/README.md).
 
 
 ## Current actions
