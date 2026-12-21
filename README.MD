@@ -6,10 +6,6 @@ This repository contains materials related to the **mutual mapping** and **trans
 > This branch contains mapping and transformation between DataCite (4.7) and CCMM 2.0.0.
 > Mapping and transformation between DataCite 4.7 and CCMM v1.1.0 is also [available](https://github.com/techlib/CCMM-DataCite-mappings/tree/release-ccmm-1.1.0-datacite-4.7-alpha1.2.1).
 
-> [!NOTE] 
-> The CCMM-to-OpenAIRE implementation is currently in progress and should be ready before Christmas 2026.
-
-
 > [!IMPORTANT]
 > This XSLT transformation is subject to minor ongoing improvements. While it is fully available for custom modification and use, the final responsibility for the transformation results lies with the user. We highly recommend testing and fine-tuning the script against your own datasets to ensure compatibility with specific metadata profiles.
 
@@ -267,8 +263,10 @@ Using https://oai.datacite.org/oai the following real DataCite metadata records 
 > [!NOTE]
 > Not updated for new version yet.
 
-## Mapping to OpenAIRE
-While CCMM provides the structural mapping for DataCite, exporting to OpenAIRE requires additional constraints defined by the [OpenAIRE Guidelines for Data Archive Managers](https://openaire-guidelines-for-data-archive-managers.readthedocs.io/en/latest/). The CCMM-to-OpenAIRE implementation is currently in progress and is expected to be ready before Christmas 2026.
+## OpenAIRE Profile & Validation
+
+While CCMM provides the structural mapping for DataCite, exporting records to OpenAIRE requires additional constraints—including mandatory/applicable rules, format checks, and COAR/recommendation reports. We provide a Schematron-based validation pipeline with batch execution available at [OpenAIRE Schematron Validation for DataCite XML](./openAIRE/README.md).
+
 
 ## Current actions
 <!-- - Mapping between DataCite controlled vocabularies and CCMM controlled vocabularies in both directions, with application in XSLT transformations. Mapping of resource types from DataCite to COAR has already been implemented; mapping from COAR to DataCite is currently in progress. At present, values from controlled vocabularies are otherwise taken directly from the source metadata within the XSLT transformations. -->

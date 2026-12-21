@@ -664,15 +664,15 @@
                        context="/dc:resource/dc:dates/dc:date"/>
       <!--ASSERT -->
       <xsl:choose>
-         <xsl:when test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')"/>
+         <xsl:when test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?)?$')"/>
          <xsl:otherwise>
             <svrl:failed-assert xmlns:svrl="http://purl.oclc.org/dsdl/svrl"
-                                test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
+                                test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?)?$')">
                <xsl:attribute name="location">
                   <xsl:apply-templates select="." mode="schematron-select-full-path"/>
                </xsl:attribute>
                <svrl:text>
-        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
+        [M] date must use W3CDTF format (YYYY, YYYY-MM, YYYY-MM-DD, optionally with Thh:mm:ss and Z or ±hh:mm timezone offset, or a slash-separated range).
       </svrl:text>
             </svrl:failed-assert>
          </xsl:otherwise>

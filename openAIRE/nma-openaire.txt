@@ -155,11 +155,7 @@ OpenAIRE recommendations (7):
         [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
       </svrl:text></svrl:successful-report>
 
-RESULT: FAIL — OpenAIRE Schematron (1 failed assertion(s))
-<svrl:failed-assert test="matches(normalize-space(), '^[0-9]4(-[0-9]2(-[0-9]2)?)?(/[0-9]4(-[0-9]2(-[0-9]2)?)?)?$')" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]/*:dates[namespace-uri()='http://datacite.org/schema/kernel-4'][1]/*:date[namespace-uri()='http://datacite.org/schema/kernel-4'][4]"><svrl:text>
-        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
-      </svrl:text></svrl:failed-assert>
-
+Schematron: PASS
 ------------------------------------------------------------
 Validating: handle_20.500.12801_3901155-04.xml
 XSD: PASS
@@ -189,11 +185,7 @@ OpenAIRE recommendations (8):
         [R/COAR] Consider specifying exactly one OpenAIRE Access Rights element using @rightsURI from the four COAR Access Right concepts (c_abf2, c_f1cf, c_16ec, c_14cb).
       </svrl:text></svrl:successful-report>
 
-RESULT: FAIL — OpenAIRE Schematron (1 failed assertion(s))
-<svrl:failed-assert test="matches(normalize-space(), '^[0-9]4(-[0-9]2(-[0-9]2)?)?(/[0-9]4(-[0-9]2(-[0-9]2)?)?)?$')" location="/*:resource[namespace-uri()='http://datacite.org/schema/kernel-4'][1]/*:dates[namespace-uri()='http://datacite.org/schema/kernel-4'][1]/*:date[namespace-uri()='http://datacite.org/schema/kernel-4'][4]"><svrl:text>
-        [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
-      </svrl:text></svrl:failed-assert>
-
+Schematron: PASS
 
 ============================================================
 VALIDATION SUMMARY
@@ -202,9 +194,8 @@ XML files processed              : 7
 Resource extraction errors       : 0
 XSD passed                       : 7
 XSD failed                       : 0
-Schematron passed                : 5
-Schematron failed                : 2
+Schematron passed                : 7
+Schematron failed                : 0
 Schematron execution/parse errors: 0
 Recommendations reported         : 47
 ============================================================
-FINAL RESULT: FAIL

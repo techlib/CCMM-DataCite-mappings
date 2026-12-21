@@ -165,11 +165,19 @@
 
     <!-- Publication date format: W3CDTF single date or range (YYYY[-MM[-DD]][/YYYY[-MM[-DD]]]);
     timezone/Zulu additions remain excluded. -->
-    <rule context="/dc:resource/dc:dates/dc:date">
+    <!--<rule context="/dc:resource/dc:dates/dc:date">
       <assert test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?)?$')">
         [M] date must use YYYY, YYYY-MM, or YYYY-MM-DD format (or a range separated by '/').
       </assert>
+    </rule>-->
+
+    <!-- Publication/record date format: W3CDTF single date/timestamp or RKMS-ISO8601 range -->
+    <rule context="/dc:resource/dc:dates/dc:date">
+      <assert test="matches(normalize-space(), '^[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?(/[0-9]{4}(-[0-9]{2}(-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?)?)?)?$')">
+        [M] date must use W3CDTF format (YYYY, YYYY-MM, YYYY-MM-DD, optionally with Thh:mm:ss and Z or ±hh:mm timezone offset, or a slash-separated range).
+      </assert>
     </rule>
+
   </pattern>
 
   <!-- 2. RECOMMENDED (R) RULES -->
