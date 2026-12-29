@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<mappings>
+  <map coar_iri="http://purl.org/coar/resource_type/F8RT-TJK0" dc_type="Audiovisual" label="artistic work"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_12cc" dc_type="Image" label="cartographic material"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_12cd" dc_type="Image" label="map"/>
+  <map coar_iri="http://purl.org/coar/resource_type/RMP5-3GQ6" dc_type="Collection" label="collection"/>
+  <map coar_iri="http://purl.org/coar/resource_type/YC9F-HGCF" dc_type="Collection" label="archival collection"/>
+  <map coar_iri="http://purl.org/coar/resource_type/1YTN-RJZE" dc_type="Collection" label="court documents"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_3e5a" dc_type="Journal" label="contribution to journal"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_ddb1" dc_type="Dataset" label="dataset"/>
+  <map coar_iri="http://purl.org/coar/resource_type/ACF7-8YT9" dc_type="Dataset" label="aggregated data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_cb28" dc_type="Dataset" label="clinical trial data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/FXF3-D3G7" dc_type="Dataset" label="compiled data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/AM6W-6QAW" dc_type="Dataset" label="encoded data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/63NG-B465" dc_type="Dataset" label="experimental data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/A8F1-NPV9" dc_type="Dataset" label="genomic data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/2H0M-X761" dc_type="Dataset" label="geospatial data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/H41Y-FW7B" dc_type="Dataset" label="laboratory notebook"/>
+  <map coar_iri="http://purl.org/coar/resource_type/DD58-GFSX" dc_type="Dataset" label="measurement and test data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/FF4C-28RK" dc_type="Dataset" label="observational data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/CQMR-7K63" dc_type="Dataset" label="recorded data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/W2XT-7017" dc_type="Dataset" label="simulation data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/NHD0-W6SY" dc_type="Dataset" label="survey data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/542X-3S04" dc_type="Model" label="design"/>
+  <map coar_iri="http://purl.org/coar/resource_type/JBNF-DYAD" dc_type="Model" label="industrial design"/>
+  <map coar_iri="http://purl.org/coar/resource_type/BW7T-YM2G" dc_type="Model" label="layout design"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_c513" dc_type="Image" label="image"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_8a7e" dc_type="Audiovisual" label="moving image"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_12ce" dc_type="Image" label="video"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_ecc8" dc_type="Image" label="still image"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_e9a0" dc_type="InteractiveResource" label="interactive resource"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_7ad9" dc_type="InteractiveResource" label="website"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18ww" dc_type="Report" label="internal report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_26e4" dc_type="Report" label="interview"/>
+  <map coar_iri="http://purl.org/coar/resource_type/GSZA-Y7V7" dc_type="Text" label="knowledge organization system"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_e059" dc_type="Presentation" label="learning object"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_1843" dc_type="Other" label="other"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18wq" dc_type="Report" label="other type of report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_15cd" dc_type="Project" label="patent"/>
+  <map coar_iri="http://purl.org/coar/resource_type/C53B-JCY5" dc_type="Model" label="design patent"/>
+  <map coar_iri="http://purl.org/coar/resource_type/SB3Y-W4EH" dc_type="Project" label="PCT application"/>
+  <map coar_iri="http://purl.org/coar/resource_type/Z907-YMBB" dc_type="Project" label="plant patent"/>
+  <map coar_iri="http://purl.org/coar/resource_type/GPQ7-G5VE" dc_type="Project" label="plant variety protection"/>
+  <map coar_iri="http://purl.org/coar/resource_type/MW8G-3CR8" dc_type="Software" label="software patent"/>
+  <map coar_iri="http://purl.org/coar/resource_type/9DKX-KSAF" dc_type="Project" label="utility model"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_2659" dc_type="Journal" label="periodical"/>
+  <map coar_iri="http://purl.org/coar/resource_type/S7R1-K5P0" dc_type="PhysicalObject" label="physical sample"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_ba1f" dc_type="Report" label="report part"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18hj" dc_type="Report" label="report to funding agency"/>
+  <map coar_iri="http://purl.org/coar/resource_type/EHVM-H119" dc_type="Dataset" label="research data"/>
+  <map coar_iri="http://purl.org/coar/resource_type/8KJG-QS0Y" dc_type="Instrument" label="research instrument"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_5ce6" dc_type="Software" label="software"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_c950" dc_type="Software" label="research software"/>
+  <map coar_iri="http://purl.org/coar/resource_type/QH80-2R4E" dc_type="Software" label="source code"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18cc" dc_type="Sound" label="sound"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18cd" dc_type="Sound" label="musical composition"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18cf" dc_type="Text" label="text"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_1162" dc_type="Text" label="annotation"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_86bc" dc_type="Text" label="bibliography"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_6947" dc_type="Text" label="blog post"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_2f33" dc_type="Book" label="book"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_3248" dc_type="BookChapter" label="book part"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_c94f" dc_type="ConferenceProceeding" label="conference output"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18cp" dc_type="ConferenceProceeding" label="conference paper not in proceedings"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18co" dc_type="Poster" label="conference poster not in proceedings"/>
+  <map coar_iri="http://purl.org/coar/resource_type/R60J-J5BD" dc_type="Presentation" label="conference presentation"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_f744" dc_type="ConferenceProceeding" label="conference proceedings"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_5794" dc_type="ConferencePaper" label="conference paper"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_6670" dc_type="Poster" label="conference poster"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_0640" dc_type="Journal" label="journal"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_b239" dc_type="Journal" label="editorial"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_6501" dc_type="JournalArticle" label="journal article"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_7acd" dc_type="JournalArticle" label="corrigendum"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_beb9" dc_type="DataPaper" label="data paper"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_2df8fbb1" dc_type="JournalArticle" label="research article"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_dcae04bc" dc_type="JournalArticle" label="review article"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_7bab" dc_type="JournalArticle" label="software paper"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_545b" dc_type="JournalArticle" label="letter to the editor"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_8544" dc_type="Presentation" label="lecture"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_0857" dc_type="Text" label="letter"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_2cd9" dc_type="Journal" label="magazine"/>
+  <map coar_iri="http://purl.org/coar/resource_type/43KC-T6DC" dc_type="JournalArticle" label="magazine article"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_0040" dc_type="Text" label="manuscript"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18cw" dc_type="Sound" label="musical notation"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_2fe3" dc_type="Journal" label="newspaper"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_998f" dc_type="JournalArticle" label="newspaper article"/>
+  <map coar_iri="http://purl.org/coar/resource_type/QX5C-AR31" dc_type="Journal" label="other periodical"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_816b" dc_type="Preprint" label="preprint"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_93fc" dc_type="Report" label="report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_7877" dc_type="Report" label="clinical study"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_ab20" dc_type="OutputManagementPlan" label="data management plan"/>
+  <map coar_iri="http://purl.org/coar/resource_type/DX5J-TA9R" dc_type="OutputManagementPlan" label="knowledge synthesis protocol"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18wz" dc_type="Report" label="memorandum"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_186u" dc_type="Report" label="policy report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18op" dc_type="Project" label="project deliverable"/>
+  <map coar_iri="http://purl.org/coar/resource_type/YZ1N-ZFT9" dc_type="Report" label="research protocol"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18ws" dc_type="Report" label="research report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_18gh" dc_type="Report" label="technical report"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_baaf" dc_type="OutputManagementPlan" label="research proposal"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_efa0" dc_type="PeerReview" label="review"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_ba08" dc_type="Book" label="book review"/>
+  <map coar_iri="http://purl.org/coar/resource_type/D97F-VB57" dc_type="Report" label="commentary"/>
+  <map coar_iri="http://purl.org/coar/resource_type/H9BQ-739P" dc_type="PeerReview" label="peer review"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_71bd" dc_type="Report" label="technical documentation"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_46ec" dc_type="Dissertation" label="thesis"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_7a1f" dc_type="Dissertation" label="bachelor thesis"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_db06" dc_type="Dissertation" label="doctoral thesis"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_bdcc" dc_type="Dissertation" label="master thesis"/>
+  <map coar_iri="http://purl.org/coar/resource_type/6NC7-GK9S" dc_type="Text" label="transcription"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_8042" dc_type="Report" label="working paper"/>
+  <map coar_iri="http://purl.org/coar/resource_type/H6QP-SC1X" dc_type="Project" label="trademark"/>
+  <map coar_iri="http://purl.org/coar/resource_type/c_393c" dc_type="Workflow" label="workflow"/>
+</mappings>
